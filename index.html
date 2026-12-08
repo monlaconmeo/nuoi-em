@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cùng Em</title>
-<meta name="claude:search" content="Cùng Em, a Vietnamese invitation set against a quiet sunset where two people on a hill sit closer with every page. The guest fills in a get-to-know-you form, answers two yes-or-no invitations where the No button refuses to be pressed or runs around the screen, then copies the answers to send back. Also: date invite, rủ đi chơi, nút không chạy trốn.">
+<meta name="claude:search" content="Cùng Em, a Vietnamese invitation set against a quiet sunset where two people on a hill sit closer with every page. The guest fills in a get-to-know-you form, answers two yes-or-no invitations where the No button refuses to be pressed or runs around the screen, then the answers are sent to the host. Also: date invite, rủ đi chơi, nút không chạy trốn.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Fraunces:opsz,wght@9..144,500&display=swap">
 <style>
 /* VOICE nhẹ, tinh tế, có chút đùa
@@ -125,16 +125,14 @@ h2{font-size:38px}
 
   <section data-s="cn" hidden>
     <h2 tabindex="-1" id="cnTitle"></h2>
-    <p>Mình bắt đầu luôn từ hôm đó. Em chỉ cần có mặt, còn lại để anh lo.</p>
+    <p>Mình bắt đầu luôn từ hôm đó. Em chỉ cần có mặt, còn lại để anh lo. Em bấm Đồng ý là câu trả lời ở trang đầu cũng gửi tới anh luôn.</p>
     <div class="row ans" id="row2"><button class="grow" id="yes2">Đồng ý</button><button class="alt" id="no2">Không</button></div>
   </section>
 
   <section data-s="end" hidden>
     <h2 tabindex="-1">Chốt rồi nha!</h2>
-    <p>Em chép phiếu này rồi gửi cho anh nha.</p>
-    <textarea id="msg" readonly aria-label="Nội dung phiếu"></textarea>
-    <div class="row"><button class="grow" id="copy">Chép phiếu</button><a class="btn" id="zalo" target="_blank" rel="noopener" hidden>Mở Zalo của anh</a><button class="alt" id="edit">Sửa lại</button></div>
-    <p id="said" role="status" style="margin:12px 0"></p>
+    <p id="said" role="status"></p>
+    <div class="row" style="margin-bottom:24px" id="lai" hidden><button id="again">Gửi lại</button></div>
     <p style="margin:0">Nút Không chỉ đùa cho vui thôi. Em bận hay chưa muốn thì cứ nhắn anh, anh không giận đâu.</p>
   </section>
 </div></main>
@@ -142,7 +140,7 @@ h2{font-size:38px}
 <script>
 /* ====== ANH SỬA Ở ĐÂY ====== */
 const CAI_DAT = {
-  zalo: "",   // số Zalo của anh, ví dụ "0901234567". Để trống thì ẩn nút Zalo
+  nhanKetQua: "https://script.google.com/macros/s/AKfycbw5ALsSrO4OYlFwRSAv9_CVP6Q1kZ0xeLFh9Crt-n3lb4_GYaBb8pxSiRpms0zW2gxQ/exec",   // link Google Apps Script nhận câu trả lời (đuôi /exec)
   loiNhan: "Em điền giúp anh mấy câu này nha. Chưa nghĩ ra đủ 3 thì ghi 1 cũng được, câu nào chưa muốn kể cứ bỏ qua.",
   // Mỗi dòng một câu: [câu hỏi, tên ngắn trong phiếu, kiểu trả lời]
   // Kiểu: 3 = ba ô để gõ, "chữ gợi ý" = một ô để gõ, [danh sách] = chạm chọn tối đa 3
@@ -168,9 +166,6 @@ const CAI_DAT = {
   const scene = $("#scene"), KEY = "cung-em";
 
   $("#intro").textContent = CAI_DAT.loiNhan;
-  const phone = CAI_DAT.zalo.replace(/\D/g, "");
-  if (phone) { $("#zalo").href = "https://zalo.me/" + phone; $("#zalo").hidden = false; }
-
   // Trang 1: câu hỏi, nhớ lại câu trả lời nếu lỡ tải lại trang
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
@@ -218,27 +213,18 @@ const CAI_DAT = {
   $("#cnTitle").textContent = `Chủ nhật ${today ? "này" : "tới"} (${ngay}) đi chơi với anh nha?`;
 
   const no1 = $("#no1"), yes1 = $("#yes1"), no2 = $("#no2"), yes2 = $("#yes2");
-  const fit = () => { const m = $("#msg"); m.style.height = "auto"; if (m.scrollHeight) m.style.height = m.scrollHeight + 4 + "px"; };
-  addEventListener("resize", fit); document.fonts?.ready.then(fit); document.fonts?.addEventListener("loadingdone", fit);
   const show = name => {
     no2.classList.remove("run"); no2.removeAttribute("style"); $("#row2").append(no2);
     all("[data-s]").forEach(s => s.hidden = s.dataset.s !== name);
     scene.dataset.step = name;
-    if (name === "end") {
-      const lines = ["Em đồng ý mỗi tuần gặp anh một lần!", `Chủ nhật ${ngay} mình đi chơi nha.`, ...Object.entries(answers()).map(([k, v]) => k + ": " + v.join(", "))];
-      $("#msg").value = lines.join("\n"); $("#said").textContent = "";
-    }
     scrollTo(0, 0);
-    fit();
     $(`[data-s=${name}] [tabindex]`).focus({ preventScroll: true });
   };
   $("#form").addEventListener("submit", e => { e.preventDefault(); show("tuan"); });
   yes1.addEventListener("click", () => show("cn"));
   // Cú bấm hụt vào nút Không thì không được tính là Đồng ý
   let vuaNhay = 0;
-  yes2.addEventListener("click", () => { if (Date.now() - vuaNhay > 500) show("end"); });
-  $("#edit").addEventListener("click", () => show("hoi"));
-
+  yes2.addEventListener("click", () => { if (Date.now() - vuaNhay > 500) { show("end"); gui(); } });
   // Trang 2: nút Không bấm hoài không ăn, nút Đồng ý to dần
   const loi = ["Em chắc chưa?", "Nghĩ lại nha", "Nút này hơi kẹt", "Nút hỏng rồi"];
   let lan = 0;
@@ -270,13 +256,26 @@ const CAI_DAT = {
   no2.addEventListener("touchstart", e => e.preventDefault(), { passive: false });
   no2.addEventListener("click", e => { if (!e.detail) jump(e); });
 
-  $("#copy").addEventListener("click", async () => {
-    const t = $("#msg");
+  // Gửi câu trả lời về cho anh. Cùng một máy gửi lại thì cập nhật phiếu cũ
+  let id = "";
+  try { id = localStorage.getItem(KEY + "-id") || ""; } catch {}
+  if (!id) {
+    id = [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, "0")).join("");
+    try { localStorage.setItem(KEY + "-id", id); } catch {}
+  }
+  const gui = async () => {
+    const said = $("#said"), lai = $("#lai"), dung = new AbortController(), hen = setTimeout(() => dung.abort(), 25000);
+    lai.hidden = true; said.textContent = "Đang gửi câu trả lời cho anh...";
     let ok = false;
-    try { await navigator.clipboard.writeText(t.value); ok = true; }
-    catch { t.focus(); t.select(); try { ok = document.execCommand("copy"); } catch {} }
-    $("#said").textContent = ok ? "Chép rồi! Em dán vào tin nhắn gửi anh nha." : "Máy không cho chép tự động. Em giữ vào phần chữ ở trên rồi chọn Sao chép nha.";
-  });
+    try {
+      const r = await fetch(CAI_DAT.nhanKetQua, { method: "POST", body: JSON.stringify({ id, hen: "Chủ nhật " + ngay, traLoi: Object.entries(answers()) }), signal: dung.signal });
+      ok = (await r.json()).ok === true;
+    } catch {}
+    clearTimeout(hen);
+    said.textContent = ok ? "Anh nhận được câu trả lời của em rồi. Hẹn gặp em Chủ nhật " + ngay + " nha!" : "Mạng hơi chậm nên chưa gửi được. Em bấm Gửi lại giúp anh nha.";
+    lai.hidden = ok;
+  };
+  $("#again").addEventListener("click", gui);
 }
 </script>
 </body>
