@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cùng Em</title>
+<meta name="claude:search" content="Cùng Em, a playful Vietnamese invitation with an orange cat at a street-side table against a yellow wall. The guest fills in a get-to-know-you form, answers two yes-or-no invitations where the No button refuses to be pressed or runs around the screen, then copies the answers to send back. Also: date invite, rủ đi chơi, nút không chạy trốn.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap">
+<style>
+/* VOICE occasion, đùa nhẹ và ấm
+   IDEA quán vỉa hè tên Cùng Em, mèo đưa phiếu cho khách điền
+   PICTURE mèo phục vụ sau bàn nhựa xanh, hai ghế đỏ, hai ly trà đá
+   COLOUR tường vàng, ghế đỏ, bàn xanh, giấy trắng
+   TYPE Baloo 2 + Be Vietnam Pro
+   LAYOUT cảnh quán ở trên, phiếu ở dưới, vừa một màn hình điện thoại */
+:root{color-scheme:light;--wall:#ffd04a;--floor:#e8543f;--red:#d42f2a;--blue:#1767b5;--ink:#2b1a3a;--paper:#fff;--tint:#e5f1fc}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--floor);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.scene{background:var(--wall);height:clamp(290px,44vh,400px);position:relative;overflow:hidden}
+.scene h1{position:absolute;inset:42px 0 auto;margin:0;text-align:center;font-size:clamp(60px,18vw,92px);line-height:1;color:var(--red);white-space:nowrap}
+.awning{position:absolute;inset:0 0 auto;height:34px;background:radial-gradient(circle at 20px 14px,var(--red) 20px,transparent 20.5px) 0 0/80px 34px,radial-gradient(circle at 60px 14px,#fff 20px,transparent 20.5px) 0 0/80px 34px}
+.scene svg{position:absolute;left:0;bottom:0;width:100%;height:calc(100% - 44px - clamp(60px,18vw,92px))}
+#cat{transform-box:fill-box;transform-origin:50% 100%}
+#cat.hop{animation:hop .45s ease-out}
+@keyframes hop{0%,100%{transform:none}25%{transform:scaleY(.94)}60%{transform:translateY(-16px)}}
+.happy,.hearts{display:none}
+.smile .happy,.done .hearts{display:inline}
+.smile .open{display:none}
+main{padding:0 16px 32px}
+.slip{max-width:560px;margin:0 auto;background:var(--paper);padding:22px clamp(18px,5vw,32px) 34px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+h1,h2{font:800 32px/1.12 "Baloo 2","Be Vietnam Pro",sans-serif;margin:0 0 8px;text-wrap:balance;outline:0}
+p{margin:0 0 16px}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend{font-weight:600;padding:0;margin-bottom:8px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts label{position:relative;display:block;cursor:pointer}
+.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opts span{display:grid;align-content:center;height:100%;min-height:48px;padding:7px 10px;border:2px solid #b9cde0;border-radius:10px;font-weight:600;line-height:1.3}
+.opts small{font-size:13px;font-weight:400}
+.opts label:hover span{border-color:var(--blue)}
+.opts input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.opts input:focus-visible+span,button:focus-visible,a:focus-visible,textarea:focus-visible,.q input[type=text]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button,.btn{font:600 16px/1.2 "Be Vietnam Pro",system-ui,sans-serif;min-height:48px;padding:12px 20px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{background:#b02320;border-color:#b02320}
+button.alt{background:#fff;color:var(--ink);border-color:#b9cde0}
+button.alt:hover{border-color:var(--blue)}
+.grow{flex:1}
+.q input[type=text],textarea{width:100%;font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);border:2px solid #b9cde0;border-radius:10px;padding:10px 12px;background:#fff}
+textarea{display:block;background:var(--tint);border-color:var(--tint);resize:none;margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){#cat.hop{animation:none}}
+.three span{text-align:center;padding-inline:4px}
+.q{margin:0 0 18px}
+.q>label{display:block;font-weight:600;margin-bottom:6px}
+.opts i{display:block;width:26px;height:26px;border-radius:50%;border:2px solid #8a94a6;margin:0 auto 3px}
+.ans{align-items:center;min-height:76px}
+#yes1{transition:font-size .2s,padding .2s}
+.run{position:fixed;z-index:9;margin:0;transition:left .18s ease-out,top .18s ease-out;touch-action:none}
+button:disabled{opacity:1;color:#5c5468;background:#eee;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.run,#yes1{transition:none}}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <h1>Cùng Em</h1>
+  <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Chú mèo cam phục vụ đứng sau bàn nhựa xanh, hai bên là hai chiếc ghế đỏ">
+    <g id="cat">
+      <path d="M262 190c48-4 54-46 36-62" fill="none" stroke="#e67a1e" stroke-width="15" stroke-linecap="round"/>
+      <path d="M140 242c-4-84 22-114 60-114s64 30 60 114z" fill="#f78f2e"/>
+      <path d="M164 242c-2-66 12-88 36-88s38 22 36 88z" fill="#fff"/>
+      <path d="M139 66l3-52 38 26zM261 66l-3-52-38 26z" fill="#f78f2e"/>
+      <path d="M149 48l1-20 17 12zM251 48l-1-20-17 12z" fill="#ffb3b8"/>
+      <ellipse cx="200" cy="84" rx="68" ry="54" fill="#f78f2e"/>
+      <path d="M200 31v21M184 34l3 15M216 34l-3 15" stroke="#c95f10" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="200" cy="106" rx="33" ry="23" fill="#fff"/>
+      <g class="open" fill="#2b1a3a"><circle cx="171" cy="82" r="9"/><circle cx="229" cy="82" r="9"/><circle cx="174" cy="79" r="3" fill="#fff"/><circle cx="232" cy="79" r="3" fill="#fff"/></g>
+      <path class="happy" d="M160 86q11-14 22 0M218 86q11-14 22 0" fill="none" stroke="#2b1a3a" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#ff7f7a"><ellipse cx="153" cy="101" rx="10" ry="6"/><ellipse cx="247" cy="101" rx="10" ry="6"/></g>
+      <path d="M194 96h12l-6 7z" fill="#d42f2a"/>
+      <path d="M200 103q-3 10-12 7M200 103q3 10 12 7" fill="none" stroke="#2b1a3a" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M163 134q37 16 74 0v11q-37 16-74 0z" fill="#d42f2a"/>
+    </g>
+    <g class="hearts" fill="#d42f2a">
+      <path id="h" d="M96 72c-30-20-22-40-9-40 6 0 9 5 9 9 0-4 3-9 9-9 13 0 21 20-9 40z"/>
+      <use href="#h" transform="translate(214 -8)"/><use href="#h" transform="translate(28 58) scale(.55)"/><use href="#h" transform="translate(300 62) scale(.55)"/>
+    </g>
+    <g id="stool"><path d="M28 188h54l9 52H77l-5-32H38l-5 32H19z" fill="#b02320"/><rect x="20" y="178" width="70" height="14" rx="5" fill="#ea443a"/></g>
+    <use href="#stool" x="290"/>
+    <path d="M120 188h160l10 52h-16l-9-36H135l-9 36h-16z" fill="#0f4d8b"/>
+    <rect x="102" y="176" width="196" height="16" rx="5" fill="#2b86da"/>
+    <g id="tea"><path d="M122 138h28l-4 38h-20z" fill="#fff"/><path d="M123.500 149h25l-3 25h-19z" fill="#c9862b"/><path d="M129 152l8-2 2 8-8 2zM136 162l7-2 2 7-7 2z" fill="#f3d9a6"/></g>
+    <use href="#tea" x="128"/>
+  </svg>
+  <div class="awning"></div>
+</div>
+
+<main><div class="slip">
+  <section data-s="hoi">
+    <h2 tabindex="-1">Cho anh hiểu em thêm chút nha</h2>
+    <p id="intro"></p>
+    <form id="form" autocomplete="off"><div id="qs"></div><div class="row"><button class="grow">Xong, đưa mèo nè</button></div></form>
+  </section>
+
+  <section data-s="tuan" hidden>
+    <h2 tabindex="-1">Mỗi tuần mình gặp nhau một lần nha?</h2>
+    <p>Một tuần có bảy ngày, anh chỉ xin em một buổi thôi. Đi ăn, đi dạo hay ngồi không cũng được.</p>
+    <div class="row ans"><button class="grow" id="yes1">Đồng ý</button><button class="alt" id="no1">Không</button></div>
+  </section>
+
+  <section data-s="cn" hidden>
+    <h2 tabindex="-1" id="cnTitle"></h2>
+    <p>Mình bắt đầu luôn từ hôm đó. Em chỉ cần có mặt, còn lại để anh lo.</p>
+    <div class="row ans" id="row2"><button class="grow" id="yes2">Đồng ý</button><button class="alt" id="no2">Không</button></div>
+  </section>
+
+  <section data-s="end" hidden>
+    <h2 tabindex="-1">Chốt rồi nha!</h2>
+    <p>Em chép phiếu này gửi cho anh nha, mèo chưa biết nhắn tin.</p>
+    <textarea id="msg" readonly aria-label="Nội dung phiếu"></textarea>
+    <div class="row"><button class="grow" id="copy">Chép phiếu</button><a class="btn" id="zalo" target="_blank" rel="noopener" hidden>Mở Zalo của anh</a><button class="alt" id="edit">Sửa lại</button></div>
+    <p id="said" role="status" style="margin:12px 0"></p>
+    <p style="margin:0">Nút Không chỉ đùa cho vui thôi. Em bận hay chưa muốn thì cứ nhắn anh, anh không giận đâu.</p>
+  </section>
+</div></main>
+
+<script>
+/* ====== ANH SỬA Ở ĐÂY ====== */
+const CAI_DAT = {
+  zalo: "",   // số Zalo của anh, ví dụ "0901234567". Để trống thì ẩn nút Zalo
+  loiNhan: "Em điền giúp anh mấy câu này nha. Câu nào chưa muốn kể thì cứ bỏ qua.",
+  // Mỗi dòng một câu: [câu hỏi, tên ngắn trong phiếu, gợi ý để gõ HOẶC danh sách để chọn]
+  cauHoi: [
+    ["Em thích màu gì nhất?", "Màu thích", [["Đỏ","#e0322c"],["Hồng","#ff9fc0"],["Vàng","#ffd21f"],["Xanh lá","#3fa653"],["Xanh dương","#2f7fe0"],["Tím","#8d5bd1"],["Trắng","#ffffff"],["Đen","#1c1c1c"],["Be, nâu","#c9a27a"]]],
+    ["Sinh nhật em ngày nào?", "Sinh nhật", "Ngày và tháng thôi cũng được"],
+    ["Món em ăn hoài không chán?", "Món ruột", "Món nào cũng được, kể cả mì gói"],
+    ["Em không ăn được hay dị ứng món gì?", "Không ăn được", "Để anh khỏi gọi nhầm"],
+    ["Đi uống nước em hay gọi gì?", "Đồ uống", ["Trà sữa","Cà phê","Trà trái cây","Nước ép"]],
+    ["Em thích hoa gì?", "Hoa", "Không thích hoa thì ghi thứ khác"],
+    ["Dạo này em hay nghe bài nào?", "Bài hát", "Tên bài hoặc ca sĩ"],
+    ["Cuối tuần em thích làm gì?", "Cuối tuần", ["Ngủ nướng","Đi cà phê","Đi chơi xa","Xem phim"]],
+    ["Lúc buồn em muốn người khác làm gì?", "Lúc buồn", ["Ngồi nghe em kể","Dẫn em đi ăn","Chọc em cười","Để em yên một lát"]],
+    ["Điều gì làm em khó chịu nhất?", "Khó chịu khi", "Ví dụ: trễ hẹn, trả lời cụt lủn"],
+    ["Nơi em muốn đi nhất?", "Muốn đi", "Gần hay xa đều được"]
+  ]
+};
+/* =========================== */
+{
+  const $ = q => document.querySelector(q), all = q => [...document.querySelectorAll(q)];
+  const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const cat = $("#cat"), scene = $("#scene"), KEY = "cung-em";
+  const hop = () => { cat.classList.remove("hop"); cat.getBoundingClientRect(); cat.classList.add("hop"); };
+
+  $("#intro").textContent = CAI_DAT.loiNhan;
+  const phone = CAI_DAT.zalo.replace(/\D/g, "");
+  if (phone) { $("#zalo").href = "https://zalo.me/" + phone; $("#zalo").hidden = false; }
+
+  // Trang 1: câu hỏi, nhớ lại câu trả lời nếu lỡ tải lại trang
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  CAI_DAT.cauHoi.forEach(([hoi, ten, kieu], i) => {
+    const name = "q" + i;
+    if (typeof kieu === "string") {
+      $("#qs").append(el("div", { className: "q" }, el("label", { htmlFor: name, textContent: hoi }), el("input", { type: "text", id: name, name, placeholder: kieu, maxLength: 150, value: saved[ten] || "" })));
+      return;
+    }
+    const mau = Array.isArray(kieu[0]);
+    const box = el("div", { className: "opts" + (mau ? " three" : "") });
+    kieu.forEach((k, j) => {
+      const text = mau ? k[0] : k, s = el("span", {});
+      if (mau) { const dot = el("i", {}); dot.style.background = k[1]; s.append(dot); }
+      s.append(text);
+      box.append(el("label", {}, el("input", { type: "radio", name, id: name + "-" + j, value: text, checked: saved[ten] === text }), s));
+    });
+    $("#qs").append(el("fieldset", {}, el("legend", { textContent: hoi }), box));
+  });
+  const answers = () => {
+    const f = new FormData($("#form")), o = {};
+    CAI_DAT.cauHoi.forEach(([, ten], i) => { const v = (f.get("q" + i) || "").trim(); if (v) o[ten] = v; });
+    return o;
+  };
+  $("#form").addEventListener("input", e => {
+    try { localStorage.setItem(KEY, JSON.stringify(answers())); } catch {}
+    if (e.target.type === "radio") hop();
+  });
+
+  // Chủ nhật gần nhất; nếu mở trang đúng Chủ nhật thì hẹn tuần sau
+  const d = new Date(), today = d.getDay();
+  d.setDate(d.getDate() + 7 - today);
+  const ngay = d.getDate() + "/" + (d.getMonth() + 1);
+  $("#cnTitle").textContent = `Chủ nhật ${today ? "này" : "tới"} (${ngay}) đi chơi với anh nha?`;
+
+  const no1 = $("#no1"), yes1 = $("#yes1"), no2 = $("#no2"), yes2 = $("#yes2");
+  const show = name => {
+    no2.classList.remove("run"); no2.removeAttribute("style"); $("#row2").append(no2);
+    all("[data-s]").forEach(s => s.hidden = s.dataset.s !== name);
+    scene.classList.toggle("smile", name === "end");
+    scene.classList.toggle("done", name === "end");
+    if (name === "end") {
+      const lines = ["Em đồng ý mỗi tuần gặp anh một lần!", `Chủ nhật ${ngay} mình đi chơi nha.`, ...Object.entries(answers()).map(([k, v]) => k + ": " + v)];
+      $("#msg").value = lines.join("\n"); $("#said").textContent = "";
+    }
+    hop(); scrollTo(0, 0);
+    if (name === "end") $("#msg").style.height = $("#msg").scrollHeight + 4 + "px";
+    $(`[data-s=${name}] [tabindex]`).focus({ preventScroll: true });
+  };
+  $("#form").addEventListener("submit", e => { e.preventDefault(); show("tuan"); });
+  yes1.addEventListener("click", () => show("cn"));
+  yes2.addEventListener("click", () => show("end"));
+  $("#edit").addEventListener("click", () => show("hoi"));
+
+  // Trang 2: nút Không bấm hoài không ăn, nút Đồng ý to dần
+  const loi = ["Ủa, bấm lại coi", "Nút này hơi kẹt", "Mèo ngồi lên rồi", "Nút hỏng rồi nha"];
+  let lan = 0;
+  no1.addEventListener("click", () => {
+    no1.textContent = loi[lan++];
+    yes1.style.fontSize = 16 + lan * 3 + "px";
+    yes1.style.paddingBlock = 12 + lan * 3 + "px";
+    if (lan === loi.length) no1.disabled = true;
+    hop();
+  });
+
+  // Trang 3: nút Không nhảy lung tung, không bao giờ nhảy đè lên nút Đồng ý
+  const jump = e => {
+    e.preventDefault();
+    const a = no2.getBoundingClientRect();
+    if (!no2.classList.contains("run")) {
+      no2.style.left = a.left + "px"; no2.style.top = a.top + "px";
+      no2.classList.add("run"); document.body.append(no2); no2.getBoundingClientRect();
+    }
+    const y = yes2.getBoundingClientRect(), W = document.documentElement.clientWidth, H = innerHeight;
+    let l, t, n = 0;
+    do {
+      l = 10 + Math.random() * (W - a.width - 20); t = 10 + Math.random() * (H - a.height - 20);
+    } while (n++ < 60 && ((l < y.right + 10 && l + a.width > y.left - 10 && t < y.bottom + 10 && t + a.height > y.top - 10) || Math.hypot(l - a.left, t - a.top) < 130));
+    no2.style.left = l + "px"; no2.style.top = t + "px";
+    hop();
+  };
+  no2.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") jump(e); });
+  no2.addEventListener("pointerdown", jump);
+  no2.addEventListener("click", e => { if (!e.detail) jump(e); });
+
+  $("#copy").addEventListener("click", async () => {
+    const t = $("#msg");
+    let ok = false;
+    try { await navigator.clipboard.writeText(t.value); ok = true; }
+    catch { t.focus(); t.select(); try { ok = document.execCommand("copy"); } catch {} }
+    $("#said").textContent = ok ? "Chép rồi! Em dán vào tin nhắn gửi anh nha." : "Máy không cho chép tự động. Em giữ vào phần chữ ở trên rồi chọn Sao chép nha.";
+  });
+}
+</script>
+</body>
+</html>
