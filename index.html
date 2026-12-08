@@ -48,6 +48,13 @@ legend,.q>label{display:block;font-weight:600;padding:0;margin-bottom:10px}
 .q input,textarea{width:100%;font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff}
 .q input::placeholder{color:#8d707c}
 textarea{display:block;background:var(--tint);border-color:var(--tint);resize:none;margin-bottom:16px;padding:16px}
+.ba{margin:0}
+.ba input{display:block;border-radius:0;margin-top:-1px;position:relative}
+.ba input:first-child{border-radius:8px 8px 0 0;margin-top:0}
+.ba input:last-child{border-radius:0 0 8px 8px}
+.ba input:focus{z-index:1}
+.opts input:disabled{cursor:default}
+.opts input:disabled+span{border-color:var(--line);color:#8d707c;background:#faf6f7}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 button,.btn{font:600 16px/1.2 "Be Vietnam Pro",system-ui,sans-serif;min-height:50px;padding:14px 22px;border-radius:8px;border:1px solid var(--wine);background:var(--wine);color:#fff;cursor:pointer;text-decoration:none}
 button:hover,.btn:hover{background:#7a2350}
@@ -133,20 +140,22 @@ h2{font-size:38px}
 /* ====== ANH SỬA Ở ĐÂY ====== */
 const CAI_DAT = {
   zalo: "",   // số Zalo của anh, ví dụ "0901234567". Để trống thì ẩn nút Zalo
-  loiNhan: "Em điền giúp anh mấy câu này nha. Câu nào chưa muốn kể thì cứ bỏ qua.",
-  // Mỗi dòng một câu: [câu hỏi, tên ngắn trong phiếu, gợi ý để gõ HOẶC danh sách để chọn]
+  loiNhan: "Em điền giúp anh mấy câu này nha. Chưa nghĩ ra đủ 3 thì ghi 1 cũng được, câu nào chưa muốn kể cứ bỏ qua.",
+  // Mỗi dòng một câu: [câu hỏi, tên ngắn trong phiếu, kiểu trả lời]
+  // Kiểu: 3 = ba ô để gõ, "chữ gợi ý" = một ô để gõ, [danh sách] = chạm chọn tối đa 3
   cauHoi: [
-    ["Em thích màu gì nhất?", "Màu thích", [["Đỏ","#e0322c"],["Hồng","#ff9fc0"],["Vàng","#ffd21f"],["Xanh lá","#3fa653"],["Xanh dương","#2f7fe0"],["Tím","#8d5bd1"],["Trắng","#ffffff"],["Đen","#1c1c1c"],["Be, nâu","#c9a27a"]]],
+    ["3 màu em thích nhất?", "Màu thích", [["Đỏ","#e0322c"],["Hồng","#ff9fc0"],["Vàng","#ffd21f"],["Xanh lá","#3fa653"],["Xanh dương","#2f7fe0"],["Tím","#8d5bd1"],["Trắng","#ffffff"],["Đen","#1c1c1c"],["Be, nâu","#c9a27a"]]],
     ["Sinh nhật em ngày nào?", "Sinh nhật", "Ngày và tháng thôi cũng được"],
-    ["Món em ăn hoài không chán?", "Món ruột", "Món nào cũng được, kể cả mì gói"],
-    ["Em không ăn được hay dị ứng món gì?", "Không ăn được", "Để anh khỏi gọi nhầm"],
-    ["Đi uống nước em hay gọi gì?", "Đồ uống", ["Trà sữa","Cà phê","Trà trái cây","Nước ép"]],
-    ["Em thích hoa gì?", "Hoa", "Không thích hoa thì ghi thứ khác"],
-    ["Dạo này em hay nghe bài nào?", "Bài hát", "Tên bài hoặc ca sĩ"],
-    ["Cuối tuần em thích làm gì?", "Cuối tuần", ["Ngủ nướng","Đi cà phê","Đi chơi xa","Xem phim"]],
-    ["Lúc buồn em muốn người khác làm gì?", "Lúc buồn", ["Ngồi nghe em kể","Dẫn em đi ăn","Chọc em cười","Để em yên một lát"]],
-    ["Điều gì làm em khó chịu nhất?", "Khó chịu khi", "Ví dụ: trễ hẹn, trả lời cụt lủn"],
-    ["Nơi em muốn đi nhất?", "Muốn đi", "Gần hay xa đều được"]
+    ["3 món em yêu thích?", "Món thích", 3],
+    ["3 thứ em không ăn được?", "Không ăn được", 3],
+    ["3 đồ uống em yêu thích?", "Đồ uống", 3],
+    ["3 hoạt động em thích nhất?", "Hoạt động thích", 3],
+    ["3 việc cuối tuần em hay làm hoặc thích làm?", "Cuối tuần", 3],
+    ["3 nơi em muốn đi?", "Muốn đi", 3],
+    ["3 loài hoa em thích?", "Hoa", 3],
+    ["3 bài hát em hay nghe?", "Bài hát", 3],
+    ["3 điều em muốn người khác làm lúc em buồn?", "Lúc buồn", ["Ngồi nghe em kể","Dẫn em đi ăn","Chọc em cười","Chở em đi dạo","Nhắn tin hỏi thăm","Để em yên một lát"]],
+    ["3 thứ làm em khó chịu?", "Khó chịu khi", 3]
   ]
 };
 /* =========================== */
@@ -163,9 +172,18 @@ const CAI_DAT = {
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
   CAI_DAT.cauHoi.forEach(([hoi, ten, kieu], i) => {
-    const name = "q" + i;
+    const name = "q" + i, cu = [].concat(saved[ten] || []);
     if (typeof kieu === "string") {
-      $("#qs").append(el("div", { className: "q" }, el("label", { htmlFor: name, textContent: hoi }), el("input", { type: "text", id: name, name, placeholder: kieu, maxLength: 150, value: saved[ten] || "" })));
+      $("#qs").append(el("div", { className: "q" }, el("label", { htmlFor: name, textContent: hoi }), el("input", { type: "text", id: name, name, placeholder: kieu, maxLength: 150, value: cu[0] || "" })));
+      return;
+    }
+    if (kieu === 3) {
+      const box = el("div", { className: "q ba" });
+      [0, 1, 2].forEach(j => {
+        const n = el("input", { type: "text", id: name + "-" + j, name, placeholder: j + 1 + ".", maxLength: 100, value: cu[j] || "" });
+        n.setAttribute("aria-label", "Thứ " + (j + 1)); box.append(n);
+      });
+      $("#qs").append(el("fieldset", {}, el("legend", { textContent: hoi }), box));
       return;
     }
     const mau = Array.isArray(kieu[0]);
@@ -174,13 +192,16 @@ const CAI_DAT = {
       const text = mau ? k[0] : k, s = el("span", {});
       if (mau) { const dot = el("i", {}); dot.style.background = k[1]; s.append(dot); }
       s.append(text);
-      box.append(el("label", {}, el("input", { type: "radio", name, id: name + "-" + j, value: text, checked: saved[ten] === text }), s));
+      box.append(el("label", {}, el("input", { type: "checkbox", name, id: name + "-" + j, value: text, checked: cu.includes(text) }), s));
     });
+    // Đủ 3 thì khóa các ô còn lại, bỏ bớt một ô là chọn lại được
+    const khoa = () => { const c = [...box.querySelectorAll("input")], du = c.filter(x => x.checked).length >= 3; c.forEach(x => x.disabled = du && !x.checked); };
+    box.addEventListener("change", khoa); khoa();
     $("#qs").append(el("fieldset", {}, el("legend", { textContent: hoi }), box));
   });
   const answers = () => {
     const f = new FormData($("#form")), o = {};
-    CAI_DAT.cauHoi.forEach(([, ten], i) => { const v = (f.get("q" + i) || "").trim(); if (v) o[ten] = v; });
+    CAI_DAT.cauHoi.forEach(([, ten], i) => { const v = f.getAll("q" + i).map(x => x.trim()).filter(Boolean); if (v.length) o[ten] = v; });
     return o;
   };
   $("#form").addEventListener("input", e => {
@@ -194,16 +215,18 @@ const CAI_DAT = {
   $("#cnTitle").textContent = `Chủ nhật ${today ? "này" : "tới"} (${ngay}) đi chơi với anh nha?`;
 
   const no1 = $("#no1"), yes1 = $("#yes1"), no2 = $("#no2"), yes2 = $("#yes2");
+  const fit = () => { const m = $("#msg"); m.style.height = "auto"; if (m.scrollHeight) m.style.height = m.scrollHeight + 4 + "px"; };
+  addEventListener("resize", fit); document.fonts?.ready.then(fit); document.fonts?.addEventListener("loadingdone", fit);
   const show = name => {
     no2.classList.remove("run"); no2.removeAttribute("style"); $("#row2").append(no2);
     all("[data-s]").forEach(s => s.hidden = s.dataset.s !== name);
     scene.dataset.step = name;
     if (name === "end") {
-      const lines = ["Em đồng ý mỗi tuần gặp anh một lần!", `Chủ nhật ${ngay} mình đi chơi nha.`, ...Object.entries(answers()).map(([k, v]) => k + ": " + v)];
+      const lines = ["Em đồng ý mỗi tuần gặp anh một lần!", `Chủ nhật ${ngay} mình đi chơi nha.`, ...Object.entries(answers()).map(([k, v]) => k + ": " + v.join(", "))];
       $("#msg").value = lines.join("\n"); $("#said").textContent = "";
     }
     scrollTo(0, 0);
-    if (name === "end") $("#msg").style.height = $("#msg").scrollHeight + 4 + "px";
+    fit();
     $(`[data-s=${name}] [tabindex]`).focus({ preventScroll: true });
   };
   $("#form").addEventListener("submit", e => { e.preventDefault(); show("tuan"); });
