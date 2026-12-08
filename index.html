@@ -4,103 +4,107 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cùng Em</title>
-<meta name="claude:search" content="Cùng Em, a playful Vietnamese invitation with an orange cat at a street-side table against a yellow wall. The guest fills in a get-to-know-you form, answers two yes-or-no invitations where the No button refuses to be pressed or runs around the screen, then copies the answers to send back. Also: date invite, rủ đi chơi, nút không chạy trốn.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap">
+<meta name="claude:search" content="Cùng Em, a Vietnamese invitation set against a quiet sunset where two people on a hill sit closer with every page. The guest fills in a get-to-know-you form, answers two yes-or-no invitations where the No button refuses to be pressed or runs around the screen, then copies the answers to send back. Also: date invite, rủ đi chơi, nút không chạy trốn.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Fraunces:opsz,wght@9..144,500&display=swap">
 <style>
-/* VOICE occasion, đùa nhẹ và ấm
-   IDEA quán vỉa hè tên Cùng Em, mèo đưa phiếu cho khách điền
-   PICTURE mèo phục vụ sau bàn nhựa xanh, hai ghế đỏ, hai ly trà đá
-   COLOUR tường vàng, ghế đỏ, bàn xanh, giấy trắng
-   TYPE Baloo 2 + Be Vietnam Pro
-   LAYOUT cảnh quán ở trên, phiếu ở dưới, vừa một màn hình điện thoại */
-:root{color-scheme:light;--wall:#ffd04a;--floor:#e8543f;--red:#d42f2a;--blue:#1767b5;--ink:#2b1a3a;--paper:#fff;--tint:#e5f1fc}
+/* VOICE nhẹ, tinh tế, có chút đùa
+   IDEA hai người ngồi ngắm hoàng hôn, mỗi trang lại ngồi gần nhau hơn
+   PICTURE đồi nhiều lớp, mặt trời lặn, hai người nhìn từ sau lưng
+   COLOUR trời hồng đào, đồi đỏ rượu, giấy trắng
+   TYPE Fraunces + Be Vietnam Pro
+   LAYOUT máy tính: cảnh bên trái, nội dung bên phải. Điện thoại: cảnh trên, nội dung dưới */
+:root{color-scheme:light;--wine:#5a1638;--ink:#34101f;--soft:#75515f;--line:#d9c3cb;--tint:#fbeeee}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;min-height:100svh;background:var(--floor);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-.scene{background:var(--wall);height:clamp(290px,44vh,400px);position:relative;overflow:hidden}
-.scene h1{position:absolute;inset:42px 0 auto;margin:0;text-align:center;font-size:clamp(60px,18vw,92px);line-height:1;color:var(--red);white-space:nowrap}
-.awning{position:absolute;inset:0 0 auto;height:34px;background:radial-gradient(circle at 20px 14px,var(--red) 20px,transparent 20.5px) 0 0/80px 34px,radial-gradient(circle at 60px 14px,#fff 20px,transparent 20.5px) 0 0/80px 34px}
-.scene svg{position:absolute;left:0;bottom:0;width:100%;height:calc(100% - 44px - clamp(60px,18vw,92px))}
-#cat{transform-box:fill-box;transform-origin:50% 100%}
-#cat.hop{animation:hop .45s ease-out}
-@keyframes hop{0%,100%{transform:none}25%{transform:scaleY(.94)}60%{transform:translateY(-16px)}}
-.happy,.hearts{display:none}
-.smile .happy,.done .hearts{display:inline}
-.smile .open{display:none}
-main{padding:0 16px 32px}
-.slip{max-width:560px;margin:0 auto;background:var(--paper);padding:22px clamp(18px,5vw,32px) 34px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
-h1,h2{font:800 32px/1.12 "Baloo 2","Be Vietnam Pro",sans-serif;margin:0 0 8px;text-wrap:balance;outline:0}
-p{margin:0 0 16px}
-fieldset{border:0;margin:0 0 16px;padding:0}
-legend{font-weight:600;padding:0;margin-bottom:8px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.scene{position:relative;height:clamp(300px,46vh,420px);overflow:hidden;background:#f7b7b2}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em;margin:0;text-wrap:balance;outline:0}
+h1{position:absolute;inset:26px 0 auto;text-align:center;font-size:clamp(60px,18vw,88px);line-height:1.1;color:var(--wine);white-space:nowrap}
+h2{font-size:32px;line-height:1.18;margin-bottom:12px}
+.pa,.pb{transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.pa{transform:translateX(-105px)}.pb{transform:translateX(105px)}
+[data-step=tuan] .pa{transform:translateX(-72px)}[data-step=tuan] .pb{transform:translateX(72px)}
+[data-step=cn] .pa{transform:translateX(-50px)}[data-step=cn] .pb{transform:translateX(50px)}
+[data-step=end] .pa{transform:translateX(-33px) rotate(3deg)}[data-step=end] .pb{transform:translateX(33px) rotate(-3deg)}
+.heart{opacity:0;transition:opacity .8s .8s}
+[data-step=end] .heart{opacity:1}
+main{padding:32px 22px 48px}
+.slip{max-width:480px;margin:0 auto}
+p{margin:0 0 24px;color:var(--soft)}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend,.q>label{display:block;font-weight:600;padding:0;margin-bottom:10px}
+.q{margin:0 0 26px}
 .opts{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.opts label{position:relative;display:block;cursor:pointer}
+.opts label{position:relative;display:block}
 .opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.opts span{display:grid;align-content:center;height:100%;min-height:48px;padding:7px 10px;border:2px solid #b9cde0;border-radius:10px;font-weight:600;line-height:1.3}
-.opts small{font-size:13px;font-weight:400}
-.opts label:hover span{border-color:var(--blue)}
-.opts input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
-.opts input:focus-visible+span,button:focus-visible,a:focus-visible,textarea:focus-visible,.q input[type=text]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-button,.btn{font:600 16px/1.2 "Be Vietnam Pro",system-ui,sans-serif;min-height:48px;padding:12px 20px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;text-decoration:none}
-button:hover,.btn:hover{background:#b02320;border-color:#b02320}
-button.alt{background:#fff;color:var(--ink);border-color:#b9cde0}
-button.alt:hover{border-color:var(--blue)}
-.grow{flex:1}
-.q input[type=text],textarea{width:100%;font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);border:2px solid #b9cde0;border-radius:10px;padding:10px 12px;background:#fff}
-textarea{display:block;background:var(--tint);border-color:var(--tint);resize:none;margin-bottom:14px}
-@media(prefers-reduced-motion:reduce){#cat.hop{animation:none}}
+.opts span{display:grid;align-content:center;height:100%;min-height:48px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;line-height:1.3;font-size:15px}
 .three span{text-align:center;padding-inline:4px}
-.q{margin:0 0 18px}
-.q>label{display:block;font-weight:600;margin-bottom:6px}
-.opts i{display:block;width:26px;height:26px;border-radius:50%;border:2px solid #8a94a6;margin:0 auto 3px}
-.ans{align-items:center;min-height:76px}
+.opts i{display:block;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003;margin:0 auto 6px}
+.opts label:hover span{border-color:var(--wine)}
+.opts input:checked+span{background:var(--tint);border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine);font-weight:600}
+.opts input:focus-visible+span,button:focus-visible,a:focus-visible,textarea:focus-visible,.q input:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.q input,textarea{width:100%;font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff}
+.q input::placeholder{color:#8d707c}
+textarea{display:block;background:var(--tint);border-color:var(--tint);resize:none;margin-bottom:16px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button,.btn{font:600 16px/1.2 "Be Vietnam Pro",system-ui,sans-serif;min-height:50px;padding:14px 22px;border-radius:8px;border:1px solid var(--wine);background:var(--wine);color:#fff;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{background:#7a2350}
+button.alt{background:#fff;color:var(--ink);border-color:#b797a3}
+button.alt:hover{border-color:var(--wine)}
+.grow{flex:1}
+.ans{align-items:center;min-height:80px}
 #yes1{transition:font-size .2s,padding .2s}
 .run{position:fixed;z-index:9;margin:0;transition:left .18s ease-out,top .18s ease-out;touch-action:none}
-button:disabled{opacity:1;color:#5c5468;background:#eee;cursor:not-allowed}
-@media(prefers-reduced-motion:reduce){.run,#yes1{transition:none}}
+button:disabled,button:disabled:hover{color:var(--soft);background:#f3ecee;border-color:#f3ecee;cursor:not-allowed}
+@media(min-width:860px){
+.scene{position:fixed;inset:0 46% 0 0;height:auto}
+h1{inset:7vh 0 auto;font-size:clamp(88px,9.500vw,136px)}
+main{margin-left:54%;min-height:100vh;display:grid;align-items:center;padding:56px 40px}
+.slip{width:100%}
+h2{font-size:38px}
+}
+@media(prefers-reduced-motion:reduce){.run,#yes1,.pa,.pb,.heart{transition:none}}
 </style>
 </head>
 <body>
-<div class="scene" id="scene">
-  <h1>Cùng Em</h1>
-  <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Chú mèo cam phục vụ đứng sau bàn nhựa xanh, hai bên là hai chiếc ghế đỏ">
-    <g id="cat">
-      <path d="M262 190c48-4 54-46 36-62" fill="none" stroke="#e67a1e" stroke-width="15" stroke-linecap="round"/>
-      <path d="M140 242c-4-84 22-114 60-114s64 30 60 114z" fill="#f78f2e"/>
-      <path d="M164 242c-2-66 12-88 36-88s38 22 36 88z" fill="#fff"/>
-      <path d="M139 66l3-52 38 26zM261 66l-3-52-38 26z" fill="#f78f2e"/>
-      <path d="M149 48l1-20 17 12zM251 48l-1-20-17 12z" fill="#ffb3b8"/>
-      <ellipse cx="200" cy="84" rx="68" ry="54" fill="#f78f2e"/>
-      <path d="M200 31v21M184 34l3 15M216 34l-3 15" stroke="#c95f10" stroke-width="7" stroke-linecap="round"/>
-      <ellipse cx="200" cy="106" rx="33" ry="23" fill="#fff"/>
-      <g class="open" fill="#2b1a3a"><circle cx="171" cy="82" r="9"/><circle cx="229" cy="82" r="9"/><circle cx="174" cy="79" r="3" fill="#fff"/><circle cx="232" cy="79" r="3" fill="#fff"/></g>
-      <path class="happy" d="M160 86q11-14 22 0M218 86q11-14 22 0" fill="none" stroke="#2b1a3a" stroke-width="5" stroke-linecap="round"/>
-      <g fill="#ff7f7a"><ellipse cx="153" cy="101" rx="10" ry="6"/><ellipse cx="247" cy="101" rx="10" ry="6"/></g>
-      <path d="M194 96h12l-6 7z" fill="#d42f2a"/>
-      <path d="M200 103q-3 10-12 7M200 103q3 10 12 7" fill="none" stroke="#2b1a3a" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M163 134q37 16 74 0v11q-37 16-74 0z" fill="#d42f2a"/>
+<div class="scene" id="scene" data-step="hoi">
+  <svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Hai người ngồi trên đồi ngắm hoàng hôn">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f3a7a8"/><stop offset=".7" stop-color="#ffe0cb"/></linearGradient>
+      <linearGradient id="h1" x2="0" y2="1"><stop stop-color="#e99a98"/><stop offset="1" stop-color="#f3b7aa"/></linearGradient>
+      <linearGradient id="h2" x2="0" y2="1"><stop stop-color="#c9667a"/><stop offset="1" stop-color="#dc8a8e"/></linearGradient>
+      <linearGradient id="h3" x2="0" y2="1"><stop stop-color="#943c5c"/><stop offset="1" stop-color="#b25a72"/></linearGradient>
+    </defs>
+    <path fill="url(#sky)" d="M0 0h800v900H0z"/>
+    <circle cx="400" cy="560" r="150" fill="#fff" opacity=".22"/>
+    <circle cx="400" cy="560" r="98" fill="#fff6e6"/>
+    <path fill="url(#h1)" d="M0 570C90 520 150 560 240 590S420 610 510 575 690 500 800 560V900H0z"/>
+    <path fill="url(#h2)" d="M0 660C110 590 210 620 320 655S560 680 640 630 750 600 800 610V900H0z"/>
+    <path fill="url(#h3)" d="M0 705C130 690 230 740 370 735S640 660 800 715V900H0z"/>
+    <path class="heart" fill="#fff" d="M400 668c-32-21-24-43-10-43 6 0 10 5 10 10 0-5 4-10 10-10 14 0 22 22-10 43z"/>
+    <path fill="#48102d" d="M0 850C180 812 290 806 400 806S640 814 800 856V900H0z"/>
+    <g class="pa" style="transform-origin:400px 815px">
+      <path fill="#f7ece6" d="M357 820c-3-48 4-78 30-84h26c26 6 33 36 30 84z"/>
+      <path fill="#dccbc8" d="M357 820c-3-48 4-78 30-84-14 22-17 52-14 84z"/>
+      <path fill="#d99a7c" d="M390 718h20v22q-10 7-20 0z"/>
+      <path fill="#2b0d1c" d="M376 702c-2-21 9-32 24-32s26 11 24 32c-1 16-9 26-24 26s-23-10-24-26z"/>
     </g>
-    <g class="hearts" fill="#d42f2a">
-      <path id="h" d="M96 72c-30-20-22-40-9-40 6 0 9 5 9 9 0-4 3-9 9-9 13 0 21 20-9 40z"/>
-      <use href="#h" transform="translate(214 -8)"/><use href="#h" transform="translate(28 58) scale(.55)"/><use href="#h" transform="translate(300 62) scale(.55)"/>
+    <g class="pb" style="transform-origin:400px 815px">
+      <path fill="#f0a35e" d="M361 820c-3-42 4-70 28-76h22c24 6 31 34 28 76z"/>
+      <path fill="#d48445" d="M439 820c3-42-4-70-28-76 12 20 15 48 12 76z"/>
+      <path fill="#4a2018" d="M374 712c-2-22 10-34 26-34s28 12 26 34c0 14 3 26 4 38-18 8-42 8-60 0 1-12 4-24 4-38z"/>
     </g>
-    <g id="stool"><path d="M28 188h54l9 52H77l-5-32H38l-5 32H19z" fill="#b02320"/><rect x="20" y="178" width="70" height="14" rx="5" fill="#ea443a"/></g>
-    <use href="#stool" x="290"/>
-    <path d="M120 188h160l10 52h-16l-9-36H135l-9 36h-16z" fill="#0f4d8b"/>
-    <rect x="102" y="176" width="196" height="16" rx="5" fill="#2b86da"/>
-    <g id="tea"><path d="M122 138h28l-4 38h-20z" fill="#fff"/><path d="M123.500 149h25l-3 25h-19z" fill="#c9862b"/><path d="M129 152l8-2 2 8-8 2zM136 162l7-2 2 7-7 2z" fill="#f3d9a6"/></g>
-    <use href="#tea" x="128"/>
   </svg>
-  <div class="awning"></div>
+  <h1>Cùng Em</h1>
 </div>
 
 <main><div class="slip">
   <section data-s="hoi">
     <h2 tabindex="-1">Cho anh hiểu em thêm chút nha</h2>
     <p id="intro"></p>
-    <form id="form" autocomplete="off"><div id="qs"></div><div class="row"><button class="grow">Xong, đưa mèo nè</button></div></form>
+    <form id="form" autocomplete="off"><div id="qs"></div><div class="row"><button class="grow">Tiếp tục</button></div></form>
   </section>
 
   <section data-s="tuan" hidden>
@@ -117,7 +121,7 @@ button:disabled{opacity:1;color:#5c5468;background:#eee;cursor:not-allowed}
 
   <section data-s="end" hidden>
     <h2 tabindex="-1">Chốt rồi nha!</h2>
-    <p>Em chép phiếu này gửi cho anh nha, mèo chưa biết nhắn tin.</p>
+    <p>Em chép phiếu này rồi gửi cho anh nha.</p>
     <textarea id="msg" readonly aria-label="Nội dung phiếu"></textarea>
     <div class="row"><button class="grow" id="copy">Chép phiếu</button><a class="btn" id="zalo" target="_blank" rel="noopener" hidden>Mở Zalo của anh</a><button class="alt" id="edit">Sửa lại</button></div>
     <p id="said" role="status" style="margin:12px 0"></p>
@@ -149,8 +153,7 @@ const CAI_DAT = {
 {
   const $ = q => document.querySelector(q), all = q => [...document.querySelectorAll(q)];
   const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  const cat = $("#cat"), scene = $("#scene"), KEY = "cung-em";
-  const hop = () => { cat.classList.remove("hop"); cat.getBoundingClientRect(); cat.classList.add("hop"); };
+  const scene = $("#scene"), KEY = "cung-em";
 
   $("#intro").textContent = CAI_DAT.loiNhan;
   const phone = CAI_DAT.zalo.replace(/\D/g, "");
@@ -182,7 +185,6 @@ const CAI_DAT = {
   };
   $("#form").addEventListener("input", e => {
     try { localStorage.setItem(KEY, JSON.stringify(answers())); } catch {}
-    if (e.target.type === "radio") hop();
   });
 
   // Chủ nhật gần nhất; nếu mở trang đúng Chủ nhật thì hẹn tuần sau
@@ -195,13 +197,12 @@ const CAI_DAT = {
   const show = name => {
     no2.classList.remove("run"); no2.removeAttribute("style"); $("#row2").append(no2);
     all("[data-s]").forEach(s => s.hidden = s.dataset.s !== name);
-    scene.classList.toggle("smile", name === "end");
-    scene.classList.toggle("done", name === "end");
+    scene.dataset.step = name;
     if (name === "end") {
       const lines = ["Em đồng ý mỗi tuần gặp anh một lần!", `Chủ nhật ${ngay} mình đi chơi nha.`, ...Object.entries(answers()).map(([k, v]) => k + ": " + v)];
       $("#msg").value = lines.join("\n"); $("#said").textContent = "";
     }
-    hop(); scrollTo(0, 0);
+    scrollTo(0, 0);
     if (name === "end") $("#msg").style.height = $("#msg").scrollHeight + 4 + "px";
     $(`[data-s=${name}] [tabindex]`).focus({ preventScroll: true });
   };
@@ -211,14 +212,13 @@ const CAI_DAT = {
   $("#edit").addEventListener("click", () => show("hoi"));
 
   // Trang 2: nút Không bấm hoài không ăn, nút Đồng ý to dần
-  const loi = ["Ủa, bấm lại coi", "Nút này hơi kẹt", "Mèo ngồi lên rồi", "Nút hỏng rồi nha"];
+  const loi = ["Em chắc chưa?", "Nghĩ lại nha", "Nút này hơi kẹt", "Nút hỏng rồi"];
   let lan = 0;
   no1.addEventListener("click", () => {
     no1.textContent = loi[lan++];
     yes1.style.fontSize = 16 + lan * 3 + "px";
     yes1.style.paddingBlock = 12 + lan * 3 + "px";
     if (lan === loi.length) no1.disabled = true;
-    hop();
   });
 
   // Trang 3: nút Không nhảy lung tung, không bao giờ nhảy đè lên nút Đồng ý
@@ -235,7 +235,6 @@ const CAI_DAT = {
       l = 10 + Math.random() * (W - a.width - 20); t = 10 + Math.random() * (H - a.height - 20);
     } while (n++ < 60 && ((l < y.right + 10 && l + a.width > y.left - 10 && t < y.bottom + 10 && t + a.height > y.top - 10) || Math.hypot(l - a.left, t - a.top) < 130));
     no2.style.left = l + "px"; no2.style.top = t + "px";
-    hop();
   };
   no2.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") jump(e); });
   no2.addEventListener("pointerdown", jump);
