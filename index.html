@@ -55,6 +55,7 @@ textarea{display:block;background:var(--tint);border-color:var(--tint);resize:no
 .ba input:focus{z-index:1}
 .opts input:disabled{cursor:default}
 .opts input:disabled+span{border-color:var(--line);color:#8d707c;background:#faf6f7}
+.err{margin:8px 0 0;color:#b3203a;font-weight:600;font-size:15px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 button,.btn{font:600 16px/1.2 "Be Vietnam Pro",system-ui,sans-serif;min-height:50px;padding:14px 22px;border-radius:8px;border:1px solid var(--wine);background:var(--wine);color:#fff;cursor:pointer;text-decoration:none}
 button:hover,.btn:hover{background:#7a2350}
@@ -141,7 +142,7 @@ h2{font-size:38px}
 /* ====== ANH SỬA Ở ĐÂY ====== */
 const CAI_DAT = {
   nhanKetQua: "https://script.google.com/macros/s/AKfycbw5ALsSrO4OYlFwRSAv9_CVP6Q1kZ0xeLFh9Crt-n3lb4_GYaBb8pxSiRpms0zW2gxQ/exec",   // link Google Apps Script nhận câu trả lời (đuôi /exec)
-  loiNhan: "Em điền giúp anh mấy câu này nha. Chưa nghĩ ra đủ 3 thì ghi 1 cũng được, câu nào chưa muốn kể cứ bỏ qua.",
+  loiNhan: "Em điền giúp anh mấy câu này nha. Câu nào cũng cần trả lời, nhưng chưa nghĩ ra đủ 3 thì ghi 1 cũng được. Không có thì ghi \"không có\" nha.",
   // Mỗi dòng một câu: [câu hỏi, tên ngắn trong phiếu, kiểu trả lời]
   // Kiểu: 3 = ba ô để gõ, "chữ gợi ý" = một ô để gõ, [danh sách] = chạm chọn tối đa 3
   cauHoi: [
@@ -220,7 +221,19 @@ const CAI_DAT = {
     scrollTo(0, 0);
     $(`[data-s=${name}] [tabindex]`).focus({ preventScroll: true });
   };
-  $("#form").addEventListener("submit", e => { e.preventDefault(); show("tuan"); });
+  // Câu nào cũng phải có ít nhất một ý mới qua trang 2
+  $("#form").noValidate = true;
+  $("#form").addEventListener("submit", e => {
+    e.preventDefault();
+    const a = answers(), o = [...$("#qs").children];
+    all(".err").forEach(x => x.remove());
+    const thieu = o.filter((_, i) => !a[CAI_DAT.cauHoi[i][1]]);
+    if (!thieu.length) return show("tuan");
+    thieu.forEach(q => q.append(el("p", { className: "err", textContent: "Em trả lời câu này giúp anh nha" })));
+    thieu[0].querySelector("input").focus({ preventScroll: true });
+    thieu[0].scrollIntoView({ block: "center" });
+  });
+  $("#form").addEventListener("input", e => { if (e.target.type === "checkbox" ? e.target.checked : e.target.value.trim()) [...$("#qs").children].find(q => q.contains(e.target))?.querySelector(".err")?.remove(); });
   yes1.addEventListener("click", () => show("cn"));
   // Cú bấm hụt vào nút Không thì không được tính là Đồng ý
   let vuaNhay = 0;
