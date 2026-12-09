@@ -123,7 +123,7 @@ h2{font-size:38px}
   </section>
 
   <section data-s="tuan" hidden>
-    <h2 tabindex="-1">Mỗi tuần mình gặp nhau một lần nha?</h2>
+    <h2 tabindex="-1">Mỗi tuần mình gặp nhau một lần (hoặc hơn) nha?</h2>
     <p>Một tuần có bảy ngày, anh chỉ xin em một buổi thôi. Đi ăn, đi dạo hay ngồi không cũng được.</p>
     <div class="row ans"><button class="grow" id="yes1">Đồng ý</button><button class="alt" id="no1">Không</button></div>
   </section>
@@ -282,7 +282,7 @@ const CAI_DAT = {
   // Phiếu luôn đủ mọi câu hỏi, câu nào không điền thì ghi rõ
   const phieu = () => {
     const a = answers();
-    return [...CAI_DAT.cauHoi.map(([hoi, ten]) => [hoi, a[ten] || ["(bỏ trống)"]]), ["Mỗi tuần gặp nhau một lần?", ["Đồng ý"]], ["Chủ nhật " + ngay + " đi chơi?", ["Đồng ý"]]];
+    return [...CAI_DAT.cauHoi.map(([hoi, ten]) => [hoi, a[ten] || ["(bỏ trống)"]]), ["Mỗi tuần gặp nhau một lần (hoặc hơn)?", ["Đồng ý"]], ["Chủ nhật " + ngay + " đi chơi?", ["Đồng ý"]]];
   };
   const gui = async () => {
     const said = $("#said"), lai = $("#lai"), dung = new AbortController(), hen = setTimeout(() => dung.abort(), 25000);
