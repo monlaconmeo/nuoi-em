@@ -148,9 +148,9 @@ const CAI_DAT = {
   nhanKetQua: "https://script.google.com/macros/s/AKfycbw5ALsSrO4OYlFwRSAv9_CVP6Q1kZ0xeLFh9Crt-n3lb4_GYaBb8pxSiRpms0zW2gxQ/exec",   // link Google Apps Script nhận câu trả lời (đuôi /exec)
   loiNhan: "Em điền giúp anh mấy câu này nha. Câu nào cũng cần trả lời, nhưng chưa nghĩ ra đủ 3 thì ghi 1 cũng được. Không có thì ghi \"không có\" nha.",
   // Mỗi dòng một câu: [câu hỏi, tên ngắn trong phiếu, kiểu trả lời]
-  // Kiểu: 3 = ba ô để gõ, "chữ gợi ý" = một ô để gõ, [danh sách] = chạm chọn tối đa 3
+  // Kiểu: 3 = ba ô để gõ, "chữ gợi ý" = một ô để gõ, [danh sách] = chạm chọn, bao nhiêu cũng được
   cauHoi: [
-    ["3 màu em thích nhất?", "Màu thích", [["Đỏ","#e0322c"],["Hồng","#ff9fc0"],["Vàng","#ffd21f"],["Xanh lá","#3fa653"],["Xanh dương","#2f7fe0"],["Tím","#8d5bd1"],["Trắng","#ffffff"],["Đen","#1c1c1c"],["Be, nâu","#c9a27a"]]],
+    ["Những màu em thích? Chọn bao nhiêu cũng được", "Màu thích", [["Đỏ","#e0322c"],["Hồng","#ff9fc0"],["Vàng","#ffd21f"],["Xanh lá","#3fa653"],["Xanh dương","#2f7fe0"],["Tím","#8d5bd1"],["Trắng","#ffffff"],["Đen","#1c1c1c"],["Be, nâu","#c9a27a"]]],
     ["Sinh nhật em ngày nào?", "Sinh nhật", "Ngày và tháng thôi cũng được"],
     ["3 món em yêu thích?", "Món thích", 3],
     ["3 thứ em không ăn được?", "Không ăn được", 3],
@@ -195,9 +195,6 @@ const CAI_DAT = {
       s.append(text);
       box.append(el("label", {}, el("input", { type: "checkbox", name, id: name + "-" + j, value: text, checked: cu.includes(text) }), s));
     });
-    // Đủ 3 thì khóa các ô còn lại, bỏ bớt một ô là chọn lại được
-    const khoa = () => { const c = [...box.querySelectorAll("input")], du = c.filter(x => x.checked).length >= 3; c.forEach(x => x.disabled = du && !x.checked); };
-    box.addEventListener("change", khoa); khoa();
     $("#qs").append(el("fieldset", {}, el("legend", { textContent: hoi }), box));
   });
   const answers = () => {
@@ -281,7 +278,7 @@ const CAI_DAT = {
   // Phiếu luôn đủ mọi câu hỏi, câu nào không điền thì ghi rõ
   const phieu = () => {
     const a = answers();
-    return [...CAI_DAT.cauHoi.map(([hoi, ten]) => [hoi, a[ten] || ["(bỏ trống)"]]), ["Mỗi tuần gặp nhau một lần (hoặc hơn)?", ["Đồng ý"]], ["Chủ nhật " + ngay + " đi chơi?", ["Đồng ý"]]];
+    return [...CAI_DAT.cauHoi.map(([hoi, ten]) => [hoi, !a[ten] ? ["(bỏ trống)"] : a[ten].length > 3 ? [a[ten].join(", ")] : a[ten]]), ["Mỗi tuần gặp nhau một lần (hoặc hơn)?", ["Đồng ý"]], ["Chủ nhật " + ngay + " đi chơi?", ["Đồng ý"]]];
   };
   const gui = async () => {
     const said = $("#said"), lai = $("#lai"), dung = new AbortController(), hen = setTimeout(() => dung.abort(), 25000);
